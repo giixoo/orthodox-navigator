@@ -16,5 +16,8 @@ foreach ($dir in 'WindowsPowerShell', 'PowerShell') {
     # already loaded from somewhere (a clone of the repository, say)
     if ($old | Where-Object { $_ -match 'on\.ps1' }) { continue }
     New-Item -ItemType Directory -Force (Split-Path $profilePath) | Out-Null
-    Add-Content -LiteralPath $profilePath -Value $line
+    # Add-Content appends right after the last byte: start a new line if the profile doesn't end with one
+    $text = if (Test-Path -LiteralPath $profilePath) { [IO.File]::ReadAllText($profilePath) } else { '' }
+    $nl = if ($text.Length -gt 0 -and -not $text.EndsWith("`n")) { [Environment]::NewLine } else { '' }
+    Add-Content -LiteralPath $profilePath -Value "$nl$line"
 }
