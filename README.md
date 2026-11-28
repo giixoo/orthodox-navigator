@@ -2,6 +2,10 @@
 
 A two-panel console file manager in the spirit of DOS Navigator, for Windows, Linux and macOS.
 
+![Orthodox Navigator: two panels with git status, the command line and the F-key bar](docs/screenshots/panels.png)
+
+All features with screenshots: [FEATURES.md](FEATURES.md).
+
 ## Install with one command
 
 **Windows** (PowerShell):
@@ -119,6 +123,13 @@ runs the command in your session and starts the file manager again, which restor
 Ctrl+C inside a command also stops the loop (you are left at the shell prompt).
 
 ## Features
+
+The short list; [FEATURES.md](FEATURES.md) shows each part with a screenshot.
+
+| | |
+|---|---|
+| ![Preview](docs/screenshots/preview.png) | ![Developer tools](docs/screenshots/tools.png) |
+| ![git diff](docs/screenshots/gitdiff.png) | ![System monitor](docs/screenshots/sysmon.png) |
 
 - **Help** (F1): pages for each part, with links between them, like Far Manager's help. They are the
   Markdown files in [rust/help](rust/help/index.md), built into the program.
