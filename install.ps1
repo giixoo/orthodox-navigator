@@ -72,7 +72,10 @@ param([switch] $Uninstall)
             # already loaded from somewhere (this install, the installer, a clone of the repository)
             if ($old | Where-Object { $_ -match 'on\.ps1' }) { continue }
             New-Item -ItemType Directory -Force (Split-Path $p) | Out-Null
-            Add-Content -LiteralPath $p -Value $line
+            # Add-Content appends right after the last byte: start a new line if the profile doesn't end with one
+            $text = if (Test-Path -LiteralPath $p) { [IO.File]::ReadAllText($p) } else { '' }
+            $nl = if ($text.Length -gt 0 -and -not $text.EndsWith("`n")) { [Environment]::NewLine } else { '' }
+            Add-Content -LiteralPath $p -Value "$nl$line"
         }
         Write-Host 'Done. Open a new terminal and type: on'
     } else {
